@@ -1,6 +1,7 @@
 package org.mildmarketeers.controller;
 
 import java.math.BigDecimal;
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -25,11 +26,29 @@ public class SummaryController {
   private static final Logger LOGGER =
       LoggerFactory.getLogger(SummaryController.class);
 
+  @FunctionalInterface
+  interface ConnectionFactory {
+    Connection open() throws SQLException;
+  }
+
+  private final ConnectionFactory connections;
+
+  public SummaryController() {
+    this(DatabaseConnection::open);
+  }
+
+  // Allows tests to exercise aggregation without connecting to a business database.
+  SummaryController(ConnectionFactory connections) {
+    this.connections = connections;
+  }
+
   /** Reads one consistent set of sales for totals, charts, and rankings. */
   @GetMapping
   public Map<String, Object> summary(
       @RequestParam("start") String start,
-      @RequestParam("end") String end) throws SQLException {
+      @RequestParam("end") String end,
+      @RequestParam(value = "productId", required = false) Integer selectedProductId)
+      throws SQLException {
     LocalDate first;
     LocalDate last;
     try {
@@ -59,14 +78,17 @@ public class SummaryController {
         FROM ONLY public."Sale" s
         LEFT JOIN ONLY public."Product" p ON p.product_id = s.product_id
         WHERE s.date BETWEEN ? AND ?
-        ORDER BY s.date, s.time, s.sale_id
         """;
+    // A parent's panel shows its own sales, not the separate sales of its children.
+    if (selectedProductId != null) sql += " AND s.product_id = ?";
+    sql += " ORDER BY s.date, s.time, s.sale_id";
 
-    try (var connection = DatabaseConnection.open();
+    try (var connection = connections.open();
         var statement = connection.prepareStatement(sql)) {
       statement.setQueryTimeout(10);
       statement.setObject(1, first);
       statement.setObject(2, last);
+      if (selectedProductId != null) statement.setInt(3, selectedProductId);
       try (var rows = statement.executeQuery()) {
         while (rows.next()) {
           int productId = rows.getInt("product_id");

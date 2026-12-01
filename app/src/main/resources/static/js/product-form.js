@@ -1,5 +1,6 @@
 "use strict";
 import { createTagEditor } from "./tag-form.js";
+import { createProductSales } from "./products/product-sales.js";
 
 import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from './util/network-helper.js';
 
@@ -85,6 +86,8 @@ import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from 
   });
 
   suggestionUseButton.disabled = false;
+
+  const productSales = createProductSales(panel);
 
   const note = document.createElement("p");
   note.textContent =
@@ -352,6 +355,7 @@ import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from 
 
   async function openAdd(targetParentId = 0) {
     if (busy) return;
+    productSales.clear();
     editingId = null;
     ready = false;
     busy = true;
@@ -378,6 +382,7 @@ import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from 
 
   async function openEdit(productId) {
     if (busy) return;
+    productSales.clear();
 
     // Accept IDs supplied by a product row or another page component.
     const rawId = String(productId ?? "").trim();
@@ -420,6 +425,7 @@ import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from 
       nameInput.value = product.name;
       quantityInput.value = product.inventory;
       priceInput.value = Number(product.sellPrice).toFixed(2);
+      productSales.show(id);
 
       await tagEditor.load(id);
       await refreshParentProducts(id);
