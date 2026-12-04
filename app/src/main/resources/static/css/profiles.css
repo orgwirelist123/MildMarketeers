@@ -1,0 +1,42 @@
+.business .avatar {
+	overflow: hidden;
+}
+
+.business .avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.business .menu {
+	width: 260px;
+	max-height: min(420px, 65vh);
+	overflow-y: auto;
+}
+
+.profile-menu-name {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.profile-status,
+.profile-note {
+	position: relative;
+	max-width: 380px;
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.profile-note {
+	color: var(--sidebar-text);
+	font-size: .85rem;
+}
+
+.home-squiggle {
+	pointer-events: none;
+}
+
+.home-submit:disabled {
+	opacity: .6;
+	cursor: not-allowed;
+}

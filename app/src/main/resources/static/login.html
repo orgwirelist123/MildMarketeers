@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Business Manager | Database Login</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			padding: 24px;
+			font: 16px system-ui, sans-serif;
+			background: #f3f8e8;
+			color: #102e20;
+		}
+		main {
+			max-width: 540px;
+			margin: 36px auto;
+			padding: 28px;
+			background: white;
+			border: 1px solid #dfe5d5;
+			border-radius: 24px;
+		}
+		h1 { margin-top: 0; }
+		fieldset { border: 0; margin: 0; padding: 0; }
+		label { display: block; margin-top: 16px; }
+		input {
+			width: 100%;
+			margin-top: 6px;
+			padding: 12px;
+			border: 1px solid #c5d0bc;
+			border-radius: 10px;
+			font: inherit;
+		}
+		button {
+			margin-top: 20px;
+			padding: 12px 18px;
+			border: 0;
+			border-radius: 24px;
+			background: #102e20;
+			color: white;
+			font: inherit;
+			cursor: pointer;
+		}
+		button:disabled { opacity: .55; cursor: wait; }
+		a { color: #245c3e; }
+		#message { min-height: 24px; overflow-wrap: anywhere; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Database login</h1>
+		<p>Connect to an existing Mild Marketeers PostgreSQL database.</p>
+
+		<p id="message" role="status" aria-live="polite">
+			Checking connection…
+		</p>
+
+		<form id="login-form">
+			<fieldset id="fields" disabled>
+				<label>
+					Host
+					<input name="host" value="localhost"
+						required autocomplete="off">
+				</label>
+
+				<label>
+					Port
+					<input name="port" type="number" value="5432"
+						min="1" max="65535" required>
+				</label>
+
+				<label>
+					Database name
+					<input name="database" value="mildmarketeers"
+						required autocomplete="off">
+				</label>
+
+				<label>
+					Username
+					<input name="username" value="mildmarketeers_app"
+						required autocomplete="username">
+				</label>
+
+				<label>
+					Password
+					<input name="password" type="password"
+						required autocomplete="current-password">
+				</label>
+
+				<button type="submit">Connect</button>
+			</fieldset>
+		</form>
+
+		<button id="disconnect" type="button" hidden>Disconnect</button>
+
+		<p>
+			<a id="continue" href="database.html" hidden>
+				Continue to database management
+			</a>
+		</p>
+
+		<p><a href="index.html">Back to Home</a></p>
+	</main>
+
+	<script type="module" src="js/login.js"></script>
+</body>
+</html>
