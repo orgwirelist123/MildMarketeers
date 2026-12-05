@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Business Manager | Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+<div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="index.html" class="logo">Business Manager</a>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-link" title="Home">
+                <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>
+                Home
+            </a>
+            <a href="products.html" class="nav-link" title="Products">
+                <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>
+                Products
+            </a>
+            <a href="sales.html" class="nav-link" title="Sales">
+                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>
+                Sales
+            </a>
+            <a href="summary.html" class="nav-link" title="Summary">
+                <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Summary
+            </a>
+            <a href="database.html" class="nav-link" title="Database">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>
+                Database
+            </a>
+        </nav>
+
+        <!-- Bottom Navigation -->
+        <nav class="nav nav-bottom">
+            <button type="button" class="nav-link" title="Tutorial">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+                Tutorial
+            </button>
+            <a href="settings.html" class="nav-link active" title="Settings">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+                Settings
+            </a>
+        </nav>
+
+        <!-- Business Switcher -->
+        <details class="business" name="dropdown">
+            <summary>
+                <span class="avatar">B</span>
+                <span class="business-name">
+                    <strong>Business</strong>
+                    <small>Switch business</small>
+                </span>
+            </summary>
+            <div class="menu">
+                <button type="button" class="selected"><span class="avatar">B</span>Business</button>
+                <button type="button"><span class="avatar">B</span>Business 2</button>
+                <a href="index.html" class="add-business">+ New business</a>
+            </div>
+        </details>
+    </aside>
+
+    <main class="main">
+        <!-- Page Title -->
+        <header class="page-header">
+            <h1>Settings</h1>
+            <div class="header-actions">
+                <button type="button" class="btn refresh-icon" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg></button>
+            </div>
+        </header>
+
+       <!-- Settings List -->
+        <ul class="settings-list">
+            <!-- Change Currency -->
+            <li class="currency-row">
+                <span class="title">Currency</span>
+                <details class="dropdown" name="dropdown">
+                    <summary class="btn btn-dark">
+                        USD ($)
+                        <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+                </summary>
+                <div class="menu">
+                    <button type="button" class="selected">USD ($)</button>
+                    <button type="button">CAD ($)</button>
+                    <button type="button">EUR (€)</button>
+                    <button type="button">GBP (£)</button>
+                    <button type="button">RMB (¥)</button>
+                    <button type="button">JPY (¥)</button>                    
+                </div>
+                </details>
+            </li>
+            <!-- Change UTC Timezones -->
+            <li class="currency-row">
+                <span class="title">Time Zone</span>
+                <button type="button" class="btn btn-dark-mode" popovertarget="panel-utc-select">GMT +0:00</button>
+            </li>
+            <!-- Change Time Format -->
+            <li class="currency-row">
+                <span class="title">Time Format</span>
+                <details class="dropdown" name="dropdown">
+                    <summary class="btn btn-dark">
+                        Standard
+                        <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+                </summary>
+                <div class="menu">
+                    <button type="button" class="selected">Standard</button>
+                    <button type="button">Military</button>                  
+                </div>
+                </details>
+            </li>
+            <!-- Change Date Format -->
+            <li class="currency-row">
+                <span class="title">Date Format</span>
+                <details class="dropdown" name="dropdown">
+                    <summary class="btn btn-dark">
+                        MM/DD/YYYY
+                        <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+                </summary>
+                <div class="menu">
+                    <button type="button" class="selected">MM/DD/YYYY</button>
+                    <button type="button">DD/MM/YYYY</button>
+                    <button type="button">YYYY-MM-DD</button>                  
+                </div>
+                </details>
+            </li> 
+            <!-- Add Dark Mode -->
+            <li class="currency-row">
+                <span class="title">Dark Mode</span>
+                <button type="button" class="btn btn-dkmd view-dkmdoff">Off</button><button type="button" class="btn btn-dkmd btn-dark view-dkmdon">On</button>
+            </li>                                                        
+    </main>
+
+    <!-- Product panel (for adding and viewing products) -->
+    <div id="panel-utc-select" class="panel panel-utc-select" popover> <!-- Add .is-viewing when opened from the View button -->
+        <!-- Panel header -->
+        <header class="panel-header">
+            <h2><span>Select Time Zone</span></h2>
+            <button type="button" class="close-btn" popovertarget="panel-utc-select" popovertargetaction="hide" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </header>
+
+        <div class="panel-body">
+            <div class="utc-menu">
+                <button type="button">(GMT -12:00) Eniwetok, Kwajalein</button>
+                <button type="button">(GMT -11:00) Midway Island, Samoa</button>
+                <button type="button">(GMT -10:00) Hawaii</button>
+                <button type="button">(GMT -9:30) Taiohae</button>
+                <button type="button">(GMT -9:00) Alaska</button>
+                <button type="button">(GMT -8:00) Pacific Time (US &amp; Canada)</button>
+                <button type="button">(GMT -7:00) Mountain Time (US &amp; Canada)</button>
+                <button type="button">(GMT -6:00) Central Time (US &amp; Canada), Mexico City</button>
+                <button type="button">(GMT -5:00) Eastern Time (US &amp; Canada), Bogota, Lima</button>
+                <button type="button">(GMT -4:30) Caracas</button>
+                <button type="button">(GMT -4:00) Atlantic Time (Canada), Caracas, La Paz</button>
+                <button type="button">(GMT -3:30) Newfoundland</button>
+                <button type="button">(GMT -3:00) Brazil, Buenos Aires, Georgetown</button>
+                <button type="button">(GMT -2:00) Mid-Atlantic</button>
+                <button type="button">(GMT -1:00) Azores, Cape Verde Islands</button>
+                <button type="button" class="selected">(GMT) Western Europe Time, London, Lisbon, Casablanca</button>
+                <button type="button">(GMT +1:00) Brussels, Copenhagen, Madrid, Paris</button>
+                <button type="button">(GMT +2:00) Kaliningrad, South Africa</button>
+                <button type="button">(GMT +3:00) Baghdad, Riyadh, Moscow, St. Petersburg</button>
+                <button type="button">(GMT +3:30) Tehran</button>
+                <button type="button">(GMT +4:00) Abu Dhabi, Muscat, Baku, Tbilisi</button>
+                <button type="button">(GMT +4:30) Kabul</button>
+                <button type="button">(GMT +5:00) Ekaterinburg, Islamabad, Karachi, Tashkent</button>
+                <button type="button">(GMT +5:30) Bombay, Calcutta, Madras, New Delhi</button>
+                <button type="button">(GMT +5:45) Kathmandu, Pokhara</button>
+                <button type="button">(GMT +6:00) Almaty, Dhaka, Colombo</button>
+                <button type="button">(GMT +6:30) Yangon, Mandalay</button>
+                <button type="button">(GMT +7:00) Bangkok, Hanoi, Jakarta</button>
+                <button type="button">(GMT +8:00) Beijing, Perth, Singapore, Hong Kong</button>
+                <button type="button">(GMT +8:45) Eucla</button>
+                <button type="button">(GMT +9:00) Tokyo, Seoul, Osaka, Sapporo, Yakutsk</button>
+                <button type="button">(GMT +9:30) Adelaide, Darwin</button>
+                <button type="button">(GMT +10:00) Eastern Australia, Guam, Vladivostok</button>
+                <button type="button">(GMT +10:30) Lord Howe Island</button>
+                <button type="button">(GMT +11:00) Magadan, Solomon Islands, New Caledonia</button>
+                <button type="button">(GMT +11:30) Norfolk Island</button>
+                <button type="button">(GMT +12:00) Auckland, Wellington, Fiji, Kamchatka</button>
+                <button type="button">(GMT +12:45) Chatham Islands</button>
+                <button type="button">(GMT +13:00) Apia, Nukualofa</button>
+                <button type="button">(GMT +14:00) Line Islands, Tokelau</button>              
+            </div>            
+        </div>
+    </div>       
+</body>
+</html>
