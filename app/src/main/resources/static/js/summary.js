@@ -97,12 +97,19 @@
         return element;
     }
 
+    function showGraphMessage(container, message) {
+        container.classList.add("graph-message");
+        container.textContent = message;
+    }
+
     function renderChart(container, key, label) {
         if (container.parentElement.hidden) return;
 
+        container.classList.remove("graph-message");
         container.replaceChildren();
+
         if (!data.totals.transactions) {
-            container.textContent = "No sales in this date range.";
+            showGraphMessage(container, "No sales in this date range.");
             return;
         }
 
@@ -110,8 +117,12 @@
         const values = days.map(day =>
             day[key] === null ? null : Number(day[key]));
         const known = values.filter(value => value !== null);
+
         if (!known.length) {
-            container.textContent = "Production costs were not recorded for these sales.";
+            showGraphMessage(
+                container,
+                "Production costs were not recorded for these sales."
+            );
             return;
         }
 
@@ -194,7 +205,7 @@
     function clearDisplay(message) {
         data = null;
         cards.forEach(card => card.textContent = "—");
-        graphs.forEach(graph => graph.textContent = message);
+        graphs.forEach(graph => showGraphMessage(graph, message));
         listMessage(message);
         arrows.forEach(arrow => arrow.disabled = true);
     }
@@ -319,6 +330,8 @@
     chartResizeObserver.observe(chartSection);
 
     const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     const weekAgo = new Date(today);
     weekAgo.setDate(today.getDate() - 6);
     clearDisplay("Loading…");
@@ -333,7 +346,7 @@
         mode: "range",
         dateFormat: "M j, Y",
         defaultDate: [weekAgo, today],
-        maxDate: "today",
+        maxDate: today,
         position: "below right",
         positionElement: document.querySelector(".date-range"),
         locale: { rangeSeparator: " - " },

@@ -4,7 +4,8 @@
 }
 
 .date-range input {
-    width: 220px;
+    width: 32ch;
+    min-width: 0;
     border: none;
     outline: none;
     background: transparent;
@@ -295,4 +296,15 @@
 
 .summary-status:empty {
 	display: none;
+}
+
+.summary-graphs .graph.graph-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.5;
 }

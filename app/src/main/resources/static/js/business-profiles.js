@@ -209,7 +209,7 @@ async function initialize() {
 			: null;
 
 		const label = active?.name
-	        || (connection?.connected ? connection.database : 'Choose business');
+	        || (connection?.connected ? 'My business' : 'Choose business');
 
 		if (!switcher) {
 			return;
