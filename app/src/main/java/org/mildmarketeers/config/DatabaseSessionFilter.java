@@ -32,7 +32,8 @@ public class DatabaseSessionFilter extends OncePerRequestFilter {
 
 		response.setHeader("Cache-Control", "no-store");
 
-		if (path.equals("/api/database/connection")) {
+		if (path.equals("/api/database/connection")
+		    || path.equals("/api/database/connection/desktop")) {
 			chain.doFilter(request, response);
 			return;
 		}

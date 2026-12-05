@@ -49,3 +49,9 @@ tasks.jar {
         attributes["Main-Class"] = application.mainClass.get()
     }
 }
+
+// Give the executable application a predictable filename.
+tasks.named<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") {
+	archiveFileName.set("MildMarketeers.jar")
+	mainClass.set("org.mildmarketeers.App")
+}
