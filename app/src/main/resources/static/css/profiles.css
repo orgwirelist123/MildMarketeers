@@ -40,3 +40,29 @@
 	opacity: .6;
 	cursor: not-allowed;
 }
+
+/* Empty status messages should not leave extra space. */
+.profile-status:empty {
+	display: none;
+}
+
+/* Keep long business names inside the sidebar. */
+.business > summary {
+	min-width: 0;
+}
+
+.business > summary .avatar {
+	flex-shrink: 0;
+}
+
+.business > summary .business-name {
+	flex: 1;
+	min-width: 0;
+}
+
+.business > summary .business-name strong {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

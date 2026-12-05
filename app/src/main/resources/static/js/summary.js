@@ -98,6 +98,8 @@
     }
 
     function renderChart(container, key, label) {
+        if (container.parentElement.hidden) return;
+
         container.replaceChildren();
         if (!data.totals.transactions) {
             container.textContent = "No sales in this date range.";
@@ -113,12 +115,26 @@
             return;
         }
 
-        const width = Math.max(640, days.length * 24 + 110);
-        const height = 210;
+        const width = Math.max(1, container.clientWidth - 2);
+        const height = 220;
         const left = 90;
-        const right = width - 20;
+        const right = width - 24;
         const top = 18;
-        const bottom = 165;
+        const bottom = 175;
+
+        // Space date labels according to the available chart width.
+        const labelCount = Math.min(
+            days.length,
+            Math.max(2, Math.floor((right - left) / 70))
+        );
+
+        const labelIndices = new Set(
+            Array.from({ length: labelCount }, (_, index) =>
+                labelCount === 1
+                    ? 0
+                    : Math.round(index * (days.length - 1) / (labelCount - 1))
+            )
+        );
         const minimum = Math.min(0, ...known);
         const maximum = Math.max(0, ...known);
         const range = maximum - minimum || 1;
@@ -165,8 +181,7 @@
                     "text-anchor": "middle"
                 }, "?"));
             }
-            if (index % Math.max(1, Math.ceil(days.length / 8)) === 0 ||
-                    index === days.length - 1) {
+            if (labelIndices.has(index)) {
                 svg.append(svgElement("text", {
                     x: x + step * 0.35, y: bottom + 25,
                     "text-anchor": "middle"
@@ -209,9 +224,9 @@
                 cards[index].textContent = format(data.totals[key], key);
                 renderChart(graphs[index], key, modes[index].key);
             });
-            status.textContent = data.totals.missingCostSales > 0
-                ? `${data.totals.missingCostSales} sale record(s) have no saved production cost. Total profit and profit ranking are unavailable; ? marks affected days.`
-                : "Profit is revenue minus recorded component costs.";
+           status.textContent = data.totals.missingCostSales > 0
+	            ? `${data.totals.missingCostSales} sale record(s) have no saved production cost. Total profit and profit ranking are unavailable; ? marks affected days.`
+	            : "";
             arrows.forEach(arrow => arrow.disabled = false);
             renderRanking();
         } catch (error) {
@@ -229,6 +244,79 @@
             renderRanking();
         });
     });
+
+    // Show one metric at a time to keep the graphs easy to reach.
+    const chartSection = document.querySelector(".summary-graphs");
+    const chartPanels = graphs.map(graph => graph.parentElement);
+    const chartKeys = ["units", "revenue", "profit"];
+    const chartLabels = ["Sales", "Revenue", "Profit"];
+    let selectedChart = 0;
+
+    const chartControls = document.createElement("nav");
+    chartControls.className = "summary-chart-controls";
+    chartControls.setAttribute("aria-label", "Summary chart selection");
+
+    const chartButtons = chartLabels.map((label, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(index === selectedChart));
+
+        chartPanels[index].id = `summary-chart-panel-${index}`;
+        chartPanels[index].hidden = index !== selectedChart;
+        button.setAttribute("aria-controls", chartPanels[index].id);
+
+        button.addEventListener("click", () => {
+            selectedChart = index;
+
+            chartPanels.forEach((panel, panelIndex) => {
+                panel.hidden = panelIndex !== selectedChart;
+            });
+
+            chartButtons.forEach((chartButton, buttonIndex) => {
+                chartButton.setAttribute(
+                    "aria-pressed",
+                    String(buttonIndex === selectedChart)
+                );
+            });
+
+            if (data) {
+                renderChart(graphs[index], chartKeys[index], chartLabels[index]);
+            }
+        });
+
+        chartControls.append(button);
+        return button;
+    });
+
+    chartSection.prepend(chartControls);
+
+    // Keep the profit definition available on hover.
+    cards[2].parentElement.title =
+        "Profit is revenue minus production costs saved at the time of sale.";
+
+    chartButtons[2].title =
+        "Profit is revenue minus production costs saved at the time of sale.";
+
+    // Redraw using the available width when the layout changes.
+    let previousChartWidth = -1;
+
+    const chartResizeObserver = new ResizeObserver(entries => {
+        const width = Math.round(entries[0].contentRect.width);
+        if (width === previousChartWidth) return;
+
+        previousChartWidth = width;
+
+        if (data) {
+            renderChart(
+                graphs[selectedChart],
+                chartKeys[selectedChart],
+                chartLabels[selectedChart]
+            );
+        }
+    });
+
+    chartResizeObserver.observe(chartSection);
 
     const today = new Date();
     const weekAgo = new Date(today);
