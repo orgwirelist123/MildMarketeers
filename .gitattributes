@@ -10,3 +10,6 @@
 # Binary files should be left untouched
 *.jar           binary
 
+packaging/windows/*.ps1 text eol=crlf
+packaging/windows/*.cmd text eol=crlf
+packaging/windows/README.txt text eol=lf

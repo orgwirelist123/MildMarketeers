@@ -184,13 +184,12 @@ async function initialize() {
 		message = document.createElement('p');
 		message.className = 'profile-status';
 		message.setAttribute('role', 'status');
-		message.textContent = 'Checking database connection…';
+		message.textContent = 'Getting ready…';
 
 		const note = document.createElement('p');
 		note.className = 'profile-note';
-		note.textContent =
-			'Save a name and logo for the connected database. '
-			+ 'Profiles stay in this browser; passwords are not saved.';
+		note.textContent = 'Personalize your business with a name and logo.';
+        note.title = 'Business profiles are saved in this browser.';
 
 		form.before(note, message);
 
@@ -210,13 +209,14 @@ async function initialize() {
 			: null;
 
 		const label = active?.name
-			|| (connection?.connected ? connection.database : 'Choose business');
+	        || (connection?.connected ? 'My business' : 'Choose business');
 
 		if (!switcher) {
 			return;
 		}
 
 		switcher.querySelector('.business-name strong').textContent = label;
+        switcher.querySelector('.business-name strong').title = label;
 		paintAvatar(
 			switcher.querySelector('summary .avatar'),
 			active,
@@ -248,7 +248,7 @@ async function initialize() {
 
 		for (const [text, href] of [
 			['+ New business profile', 'index.html#new-business'],
-			['Database login / disconnect', 'login.html']
+			['Manage database', 'database.html']
 		]) {
 			const link = document.createElement('a');
 			link.textContent = text;
@@ -285,7 +285,8 @@ async function initialize() {
 		}
 
 		submit.disabled = true;
-		message.textContent = 'Saving profile…';
+        submit.textContent = 'Saving…';
+        message.textContent = '';
 
 		try {
 			const name =
@@ -328,13 +329,14 @@ async function initialize() {
 			form.querySelector('.home-upload-tip').textContent =
 				'Click to upload. PNG or JPG.';
 
-			message.textContent =
-				`Saved ${name}. You can now choose it from Switch business.`;
-		} catch (error) {
-			message.textContent = error.message;
-		} finally {
-			submit.disabled = false;
-		}
+			message.textContent = '';
+            sendNotification(`Business profile saved: ${name}.`);
+            } catch (error) {
+                sendNotification(error.message || 'Could not save the business profile.');
+            } finally {
+                submit.textContent = 'Save business profile';
+                submit.disabled = false;
+            }
 	});
 
 	try {
@@ -342,10 +344,20 @@ async function initialize() {
 		render();
 
 		if (message) {
-			message.textContent = connection.connected
-				? `Connected to ${connection.database} at ${connection.host}:${connection.port}.`
-				: 'Connect to your business database using the link above before saving a profile.';
-		}
+            message.replaceChildren();
+
+            if (!connection.connected) {
+                const link = document.createElement('a');
+                link.href = 'login.html';
+                link.textContent = 'Connect your database';
+
+                message.append(
+                    'Before saving your business profile, ',
+                    link,
+                    '.'
+                );
+            }
+        }
 
 		if (submit) {
 			submit.disabled = !connection.connected;

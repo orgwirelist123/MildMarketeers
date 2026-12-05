@@ -13,27 +13,28 @@
 				+ 'Close or Escape ends the tour at any time.',
 			targets: ['.nav-link[href="index.html"]']
 		},
-		{
-			title: 'Connect your database',
-			text: 'On Home, choose Connect to an existing business database. '
-				+ 'Enter its host, port, database name, username, and password. '
-				+ 'You can also open Database login from the Database page.',
-			targets: [
-				'.home-start a[href="login.html"]',
-				'.nav-link[href="database.html"]'
-			]
-		},
-		{
-			title: 'Save your business profile',
-			text: 'After connecting, return to Home. Enter a business name, '
-				+ 'optionally upload a PNG or JPG logo, and select Save business profile. '
-				+ 'The profile remembers this existing database; it does not create a new one. '
-				+ 'Profiles stay in this browser without saving your password.',
-			targets: [
-				'.business-form [name="business-name"]',
-				'.nav-link[href="index.html"]'
-			]
-		},
+        {
+        title: 'Your business database',
+        text: 'When you start the Windows package using Start-MildMarketeers.cmd, '
+                + 'it sets up and connects your local business database automatically. '
+                + 'You do not need to enter a database password for this setup. '
+                + 'To connect to a separate existing database, open Database '
+                + 'and choose Database login.',
+        targets: ['.nav-link[href="database.html"]']
+        },
+        {
+        title: 'Personalize your business',
+        text: 'On Home, enter a business name, optionally upload a PNG or JPG logo, '
+                + 'and select Save business profile. '
+                + 'This is optional: you can add products and record sales '
+                + 'once your database is connected. '
+                + 'Your profile stays in this browser and labels the connected '
+                + 'database; saving a profile does not create a separate database.',
+        targets: [
+                '.business-form [name="business-name"]',
+                '.nav-link[href="index.html"]'
+        ]
+        },
 		{
 			title: 'Add and manage products',
 			text: 'Open Products and choose Add product. Enter the product details, '
@@ -52,13 +53,15 @@
 				+ 'Open Sales to review the saved sale records.',
 			targets: ['.nav-link[href="sales.html"]']
 		},
-		{
-			title: 'Check business performance',
-			text: 'Open Summary and choose a date or date range to see units sold, '
-				+ 'revenue, profit, and product rankings. Older sales without saved '
-				+ 'production costs may show profit as unavailable.',
-			targets: ['.nav-link[href="summary.html"]']
-		},
+        {
+        title: 'Check business performance',
+        text: 'Open Summary to see the last seven days, including today. '
+                + 'Choose another date or date range using the calendar. '
+                + 'Use the Sales, Revenue, and Profit buttons to switch charts, '
+                + 'and the arrows beside the product ranking to change its metric. '
+                + 'Sales without saved production costs may make profit unavailable.',
+        targets: ['.nav-link[href="summary.html"]']
+        },
 		{
 			title: 'Back up your business data',
 			text: 'Open Database and select Back up database to save the connected '
@@ -69,14 +72,16 @@
 				'.nav-link[href="database.html"]'
 			]
 		},
-		{
-			title: 'Switch between businesses',
-			text: 'Open Switch business at the bottom of the sidebar. '
-				+ 'Choose a saved profile and enter its database password. '
-				+ 'After a successful connection, the data pages use that profile’s database. '
-				+ 'You can reopen this tutorial whenever you need it.',
-			targets: ['.business > summary']
-		}
+        {
+        title: 'Switch between businesses',
+        text: 'Open Switch business at the bottom of the sidebar '
+                + 'to choose a saved profile. '
+                + 'Switching to a different database may require its login details. '
+                + 'The Windows launcher connects your bundled local database '
+                + 'automatically when you start the app. '
+                + 'You can reopen this tutorial whenever you need it.',
+        targets: ['.business > summary']
+        }
 	];
 
 	const dialog = document.createElement('dialog');

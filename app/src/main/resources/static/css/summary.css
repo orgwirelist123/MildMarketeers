@@ -4,7 +4,8 @@
 }
 
 .date-range input {
-    width: 220px;
+    width: 32ch;
+    min-width: 0;
     border: none;
     outline: none;
     background: transparent;
@@ -232,4 +233,78 @@
 .summary-graphs .graph svg text,
 .summary-graphs .graph svg rect {
     stroke: none;
+}
+/* Compact, responsive Summary charts. */
+.summary-grid > *,
+.summary-graphs > div {
+	min-width: 0;
+}
+
+.summary-graphs {
+	gap: 12px;
+}
+
+.summary-graphs > div[hidden] {
+	display: none;
+}
+
+.summary-chart-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.summary-chart-controls button {
+	padding: 8px 16px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--background);
+	color: var(--text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.summary-chart-controls button[aria-pressed="true"] {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: white;
+}
+
+.summary-chart-controls button:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.summary-graphs .graph {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	height: auto;
+	min-height: 220px;
+	padding: 0;
+	overflow: visible;
+}
+
+.summary-graphs .graph > svg {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	height: 220px;
+}
+
+.summary-status:empty {
+	display: none;
+}
+
+.summary-graphs .graph.graph-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.5;
 }
