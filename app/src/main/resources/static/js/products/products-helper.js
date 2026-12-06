@@ -2,6 +2,7 @@
 import { fetchTagCatalog, applyTagColor } from "../tag-form.js";
 
 import { readResponse, ERROR_MESSAGES } from '../util/network-helper.js';
+import { formatCurrency } from '../util/settings-helper.js';
 
 import { arrangeProducts } from './product-order.js';
 
@@ -133,11 +134,16 @@ export async function displayProducts(products){
             productEntry.querySelector('.thumb').textContent = thumbLetter(productFamily.Data.name);
             productEntry.querySelector('.name').textContent = productFamily.Data.name;
             productEntry.querySelector('.stock').textContent = productFamily.Data.inventory;
-            productEntry.querySelector('.price').textContent =
-                new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: "USD"
-                }).format(productFamily.Data.sellPrice);
+            // productEntry.querySelector('.price').textContent =
+            //     new Intl.NumberFormat("en-US", {
+            //         style: "currency",
+            //         currency: "USD"
+            //     }).format(productFamily.Data.sellPrice);
+            productEntry.querySelector('.price').textContent = formatCurrency(productFamily.Data.sellPrice);
+                // new Intl.NumberFormat("en-US", {
+                //     style: "currency",
+                //     currency: "USD"
+                // }).format(productFamily.Data.sellPrice);
 
             const archiveButton = productEntry.querySelector(".archive");
             if (archiveButton) {
