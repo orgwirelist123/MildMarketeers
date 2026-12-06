@@ -8,27 +8,13 @@
 	const steps = [
 		{
 			title: 'Welcome to Mild Marketeers',
-			text: 'Use this tour to learn where to manage your business. '
-				+ 'Back and Next move through the steps. '
-				+ 'Close or Escape ends the tour at any time.',
+			text: 'Here\'s a quick tour of the application! '
+				+ 'Use Next and Back to move through it, or Close to stop anytime.',
 			targets: ['.nav-link[href="index.html"]']
 		},
 		{
-			title: 'Connect your database',
-			text: 'On Home, choose Connect to an existing business database. '
-				+ 'Enter its host, port, database name, username, and password. '
-				+ 'You can also open Database login from the Database page.',
-			targets: [
-				'.home-start a[href="login.html"]',
-				'.nav-link[href="database.html"]'
-			]
-		},
-		{
 			title: 'Save your business profile',
-			text: 'After connecting, return to Home. Enter a business name, '
-				+ 'optionally upload a PNG or JPG logo, and select Save business profile. '
-				+ 'The profile remembers this existing database; it does not create a new one. '
-				+ 'Profiles stay in this browser without saving your password.',
+			text: 'On Home, set up your business by adding your name and logo.',
 			targets: [
 				'.business-form [name="business-name"]',
 				'.nav-link[href="index.html"]'
@@ -36,10 +22,8 @@
 		},
 		{
 			title: 'Add and manage products',
-			text: 'Open Products and choose Add product. Enter the product details, '
-				+ 'inventory, selling price, and components. '
-				+ 'Open a product’s details later to edit it or view its sales, '
-				+ 'revenue, and profit graphs.',
+			text: 'Go to Products and click Add product to add your products. '
+				+ 'Click View on a product later to edit it, or see how it\s selling.',
 			targets: [
 				'button[popovertarget="panel-product"]',
 				'.nav-link[href="products.html"]'
@@ -47,23 +31,19 @@
 		},
 		{
 			title: 'Register and review sales',
-			text: 'Use Register sale on a product to record a purchase. '
-				+ 'Enter the quantity and any discount, then confirm. '
-				+ 'Open Sales to review the saved sale records.',
+			text: 'Click Register sale on a product when you sell it. You can see every sale on the Sales page.',
 			targets: ['.nav-link[href="sales.html"]']
 		},
 		{
 			title: 'Check business performance',
-			text: 'Open Summary and choose a date or date range to see units sold, '
-				+ 'revenue, profit, and product rankings. Older sales without saved '
-				+ 'production costs may show profit as unavailable.',
+			text: 'See your sales, revenue, and profit on the Summary page. '
+				+ 'Use the calendar to change the date range.',
 			targets: ['.nav-link[href="summary.html"]']
 		},
 		{
 			title: 'Back up your business data',
-			text: 'Open Database and select Back up database to save the connected '
-				+ 'database’s business data. Load restores a saved backup after '
-				+ 'confirmation and replaces the current business data.',
+			text: 'On the Database page, click Back up database to save a copy of your data. '
+				+ 'Click Load to bring a backup back.',
 			targets: [
 				'#create-backup',
 				'.nav-link[href="database.html"]'
@@ -71,10 +51,8 @@
 		},
 		{
 			title: 'Switch between businesses',
-			text: 'Open Switch business at the bottom of the sidebar. '
-				+ 'Choose a saved profile and enter its database password. '
-				+ 'After a successful connection, the data pages use that profile’s database. '
-				+ 'You can reopen this tutorial whenever you need it.',
+			text: 'Click your business name at the bottom of the sidebar to switch businesses. '
+				+ 'You can open this tour again anytime from Tutorial.',
 			targets: ['.business > summary']
 		}
 	];
