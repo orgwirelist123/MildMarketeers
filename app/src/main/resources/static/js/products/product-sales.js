@@ -16,6 +16,10 @@ function localDate(date) {
     String(date.getDate()).padStart(2, "0")].join("-");
 }
 
+function dateString(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
 function element(tag, text, attributes = {}) {
   const node = document.createElement(tag);
   if (text !== null) node.textContent = text;
@@ -108,7 +112,7 @@ export function createProductSales(panel) {
   graph.classList.add("product-sales-chart");
   const cards = metrics.map(metric =>
     section.querySelector(".stat-" + (metric.key === "units" ? "sales" : metric.key)));
-  const buttons = [...section.querySelectorAll(".graph-buttons button")];
+  const buttons = [...section.querySelectorAll(".graph-buttons button:not(.date-range)")];
   cards[0].previousElementSibling.textContent = "Sales (units)";
   cards[1].previousElementSibling.textContent = "Revenue";
   cards[2].previousElementSibling.textContent = "Profit";
@@ -127,18 +131,64 @@ export function createProductSales(panel) {
     filters.append(wrapper);
     return input;
   };
-  const start = dateInput("start", "From");
-  const end = dateInput("end", "Through");
-  const apply = element("button", "Apply", { type: "button", class: "btn" });
-  filters.append(apply);
+  // const start = dateInput("start", "From");
+  // const end = dateInput("end", "Through");
+
+  // const apply = element("button", "Apply", { type: "button", class: "btn" });
+  // filters.append(apply);
+  // const today = new Date();
+  // const first = new Date(today);
+  // first.setDate(first.getDate() - 29);
+  // start.value = localDate(first);
+  // end.value = localDate(today);
+  // const scope = element("p", "Selected period · This product only; subproducts have their own graphs.",
+  //   { class: "product-sales-note" });
+  // section.prepend(filters, scope);
+
   const today = new Date();
-  const first = new Date(today);
-  first.setDate(first.getDate() - 29);
-  start.value = localDate(first);
-  end.value = localDate(today);
-  const scope = element("p", "Selected period · This product only; subproducts have their own graphs.",
-    { class: "product-sales-note" });
-  section.prepend(filters, scope);
+  const monthAgo = new Date(today);
+  monthAgo.setDate(today.getDate() - 29);
+  
+  if (typeof flatpickr !== "function") {
+    clearDisplay("Date picker unavailable.");
+    status.textContent = "Could not load the date picker. Check your connection and refresh.";
+    return;
+  }
+  
+  flatpickr("#date-range", {
+      mode: "range",
+      static: true,
+      dateFormat: "M j, Y",
+      defaultDate: [monthAgo, today],
+      maxDate: "today",
+      position: "auto left",
+      appendTo: document.querySelector(".panel-product"),
+      locale: { rangeSeparator: " - " },
+      onChange: selectedDates => {
+          if (selectedDates.length === 2) {
+            load(selectedDates[0], selectedDates[1]);
+          } else {
+            ++requestVersion;
+            activeRequest?.abort();
+            clearDisplay("Select an end date.");
+            status.textContent = "Select an end date to load the summary.";
+          }
+      },
+      onOpen: function(selectedDates, dateStr, instance) {
+        // Guarantee the dropdown matches the displayed month grid every time it opens
+        instance.monthsDropdownContainer.value = instance.currentMonth;
+      },
+
+      onMonthChange: function(selectedDates, dateStr, instance) {
+        instance.monthsDropdownContainer.value = instance.currentMonth;
+      },
+      onClose: selectedDates => {
+          if (selectedDates.length === 1) {
+            load(selectedDates[0], selectedDates[0]);
+          }
+      }
+  });
+
   const status = element("p", "", { class: "product-sales-note", role: "status", "aria-live": "polite" });
   graph.before(status);
   const retry = element("button", "Retry loading sales", { type: "button", class: "btn" });
@@ -146,7 +196,7 @@ export function createProductSales(panel) {
   retry.hidden = true;
   graph.after(retry);
   const details = element("details", null, { class: "product-sales-data" });
-  details.append(element("summary", "View daily values"));
+  details.append(element("summary", "View daily values", { type: "button", class: "btn btn-dark" }));
   graph.after(details);
 
   let productId = null;
@@ -161,7 +211,7 @@ export function createProductSales(panel) {
     graph.textContent = message;
     details.hidden = true;
     retry.hidden = true;
-    buttons.forEach(button => { button.disabled = true; });
+    buttons.forEach(button => { button.disabled = true; button.text = "DISABLED"; });
   }
 
   function render() {
@@ -195,19 +245,25 @@ export function createProductSales(panel) {
     details.hidden = !data.totals.transactions;
   }
 
-  async function load() {
+  async function load(start, end) {
     const requestVersion = ++version;
     activeRequest?.abort();
     clearDisplay("Loading product sales…");
     graph.setAttribute("aria-busy", "false");
     if (productId === null) return;
-    const duration = (Date.parse(end.value) - Date.parse(start.value)) / 86400000;
-    if (!start.value || !end.value || !Number.isFinite(duration) || duration < 0 || duration > 365) {
+    const duration = (Date.parse(end) - Date.parse(start)) / 86400000;
+    if (!start || !end || !Number.isFinite(duration) || duration < 0 || duration > 365) {
       graph.textContent = "Choose valid dates to view this product's sales.";
       status.textContent = "Choose a start and end date covering no more than 366 days.";
       return;
     }
-    const query = new URLSearchParams({ start: start.value, end: end.value, productId });
+    
+    const query = new URLSearchParams({
+        start: dateString(start),
+        end: dateString(end),
+        productId
+    });
+    // const query = new URLSearchParams({ start: start, end: end, productId });
     activeRequest = new AbortController();
     status.textContent = "Loading product sales…";
     graph.setAttribute("aria-busy", "true");
@@ -223,10 +279,12 @@ export function createProductSales(panel) {
       if (requestVersion !== version) return;
       data = result;
       metrics.forEach((metric, index) => { cards[index].textContent = format(data.totals[metric.key], metric.key); });
-      scope.textContent = `${data.start} through ${data.end} · This product only; subproducts have their own graphs.`;
+      // scope.textContent = `${data.start} through ${data.end} · This product only; subproducts have their own graphs.`;
+      // scope.textContent = ``;
       status.textContent = data.totals.missingCostSales > 0
         ? `${data.totals.missingCostSales} sale record(s) have no saved production cost. Profit is unavailable for affected days, marked ?. No-sale days are zero.`
-        : "Revenue includes sale discounts. Profit subtracts the production cost saved at the time of sale.";
+        : "";
+        // : "Revenue includes sale discounts. Profit subtracts the production cost saved at the time of sale.";
       render();
       renderTable();
     } catch (error) {
@@ -243,19 +301,19 @@ export function createProductSales(panel) {
     mode = index;
     if (data) render();
   }));
-  apply.addEventListener("click", () => { void load(); });
+  // apply.addEventListener("click", () => { void load(); });
   retry.addEventListener("click", () => { void load(); });
   filterForm.addEventListener("submit", event => {
     event.preventDefault();
     void load();
   });
-  [start, end].forEach(input => input.addEventListener("input", () => {
-    ++version;
-    activeRequest?.abort();
-    clearDisplay("Select Apply to load the chosen dates.");
-    graph.setAttribute("aria-busy", "false");
-    status.textContent = "Select Apply to update the totals and graph.";
-  }));
+  // [start, end].forEach(input => input.addEventListener("input", () => {
+  //   ++version;
+  //   activeRequest?.abort();
+  //   clearDisplay("Select Apply to load the chosen dates.");
+  //   graph.setAttribute("aria-busy", "false");
+  //   // status.textContent = "Select Apply to update the totals and graph.";
+  // }));
 
   function clear() {
     productId = null;

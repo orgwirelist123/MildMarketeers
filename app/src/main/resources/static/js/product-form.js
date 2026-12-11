@@ -40,6 +40,8 @@ import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from 
 
   const submitButtons = form.querySelectorAll('button[type="submit"]');
 
+  const dateInput = document.querySelector("#date-range");
+
   const message = document.createElement("p");
   message.className = "status-message";
   message.setAttribute("role", "status");
@@ -73,7 +75,7 @@ import { makeRequest, readResponse, GetDefaultHeaderType, ERROR_MESSAGES } from 
   priceInput.max = "9999999999.99";
 
   // Enable saved fields and the local parent-search control when the form is ready.
-  const supportedInputs = [nameInput, quantityInput, priceInput, subproductInput, parentSearch];
+  const supportedInputs = [nameInput, quantityInput, priceInput, subproductInput, parentSearch, dateInput];
 
   form.querySelectorAll("input").forEach((input) => {
     if (!supportedInputs.includes(input)) {

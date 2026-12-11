@@ -751,3 +751,69 @@
     width: 100%;
     padding: 10px 16px;
 }
+
+/* Date range */
+.date-range {
+    cursor: pointer;
+}
+
+.date-range input {
+    width: 220px;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.date-range svg:last-child {
+    color: var(--text-secondary);
+}
+
+/* Flatpickr Calendar */
+.flatpickr-calendar {
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Removes the pointer arrow on the calendar */
+.flatpickr-calendar::before, .flatpickr-calendar::after {
+    display: none;
+}
+
+.flatpickr-calendar .flatpickr-day:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+    color: var(--text);
+}
+
+.flatpickr-calendar .flatpickr-day.today {
+    border-color: var(--accent);
+}
+
+.flatpickr-calendar .flatpickr-day.inRange {
+    background: var(--accent-light);
+    border-color: var(--accent-light);
+    box-shadow: -5px 0 0 var(--accent-light), 5px 0 0 var(--accent-light);
+}
+
+.flatpickr-calendar .flatpickr-day.selected,
+.flatpickr-calendar .flatpickr-day.startRange,
+.flatpickr-calendar .flatpickr-day.endRange {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* Fills the gap between the start and end dates when they're next to each other */
+.flatpickr-calendar .flatpickr-day.startRange + .endRange:not(:nth-child(7n+1)) {
+    box-shadow: -10px 0 0 var(--primary);
+}
+
+.flatpickr-calendar .flatpickr-prev-month:hover svg,
+.flatpickr-calendar .flatpickr-next-month:hover svg {
+    fill: var(--primary-hover);
+}
