@@ -1,140 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="css/tutorial.css">
-    <script src="js/tutorial.js" defer></script>
-    <link rel="stylesheet" href="css/profiles.css">
-    <script type="module" src="js/business-profiles.js"></script>
-    <script src="js/database-session.js"></script>
-    <meta charset="UTF-8">
-    <title>Mini Market Manager | Home</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/home.css">
+	<link rel="stylesheet" href="css/tutorial.css">
+	<script src="js/tutorial.js" defer></script>
+	<link rel="stylesheet" href="css/profiles.css">
+	<script type="module" src="js/business-profiles.js"></script>
+	<script src="js/database-session.js"></script>
+	<meta charset="UTF-8">
+	<title>Mini Market Manager | Home</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 <div class="app">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <a href="index.html" class="logo">Mini Market Manager</a>
+	<!-- Sidebar -->
+	<aside class="sidebar">
+		<a href="index.html" class="logo">Mini Market Manager</a>
 
-        <nav class="nav">
-            <a href="index.html" class="nav-link active" title="Home">
-                <svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>
-                Home
-            </a>
-            <a href="products.html" class="nav-link" title="Products">
-                <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>
-                Products
-            </a>
-            <a href="sales.html" class="nav-link" title="Sales">
-                <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>
-                Sales
-            </a>
-            <a href="summary.html" class="nav-link" title="Summary">
-                <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-                Summary
-            </a>
-            <a href="database.html" class="nav-link" title="Database">
-                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>
-                Database
-            </a>
-        </nav>
+		<nav class="nav">
+			<a href="index.html" class="nav-link active" title="Home">
+				<svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>
+				Home
+			</a>
+			<a href="products.html" class="nav-link" title="Products">
+				<svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></svg>
+				Products
+			</a>
+			<a href="sales.html" class="nav-link" title="Sales">
+				<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>
+				Sales
+			</a>
+			<a href="summary.html" class="nav-link" title="Summary">
+				<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+				Summary
+			</a>
+			<a href="database.html" class="nav-link" title="Database">
+				<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/></svg>
+				Database
+			</a>
+		</nav>
 
-        <!-- Bottom Navigation -->
-        <nav class="nav nav-bottom">
-            <button type="button" class="nav-link" title="Tutorial">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
-                Tutorial
-            </button>
-        </nav>
+		<!-- Bottom Navigation -->
+		<nav class="nav nav-bottom">
+			<button type="button" class="nav-link" title="Tutorial">
+				<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>
+				Tutorial
+			</button>
+		</nav>
 
-        <!-- Business Switcher -->
-        <details class="business" name="dropdown">
-            <summary>
-                <span class="avatar">B</span>
-                <span class="business-name">
-                    <strong>Business</strong>
-                    <small>Switch business</small>
-                </span>
-            </summary>
-            <div class="menu">
-                <button type="button" class="selected"><span class="avatar">B</span>Business</button>
-                <button type="button"><span class="avatar">B</span>Business 2</button>
-                <a href="index.html" class="add-business">+ New business</a>
-            </div>
-        </details>
-    </aside>
+		<!-- Business Switcher -->
+		<details class="business" name="dropdown">
+			<summary>
+				<span class="avatar">B</span>
+				<span class="business-name">
+					<strong>Business</strong>
+					<small>Switch business</small>
+				</span>
+			</summary>
+			<div class="menu">
+				<button type="button" class="selected"><span class="avatar">B</span>Business</button>
+				<button type="button"><span class="avatar">B</span>Business 2</button>
+				<a href="index.html" class="add-business">+ New business</a>
+			</div>
+		</details>
+	</aside>
 
-    <main class="main home">
-        <!-- Features -->
-        <section class="home-intro">
-            <p class="home-label">Mini Market Manager</p>
-            <h1 class="home-title">Easy small business management</h1>
+	<main class="main home">
+		<!-- Features -->
+		<section class="home-intro">
+			<p class="home-label">Mini Market Manager</p>
+			<h1 class="home-title">Easy small business management</h1>
 
-            <ul class="home-features">
-                <li class="home-feature">
-                    <span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></svg></span>
-                    <div>
-                        <h2>Add products</h2>
-                        <p>Keep every product in one place with its price, stock, image, and tags. Add up your costs and get a suggested price!</p>
-                    </div>
-                </li>
+			<ul class="home-features">
+				<li class="home-feature">
+					<span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></svg></span>
+					<div>
+						<h2>Add products</h2>
+						<p>Keep every product in one place with its price, stock, image, and tags. Add up your costs and get a suggested price!</p>
+					</div>
+				</li>
 
-                <li class="home-feature">
-                    <span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span>
-                    <div>
-                        <h2>Register sales</h2>
-                        <p>Record each sale in a few clicks. Your stock updates automatically, and every sale is saved to your history!</p>
-                    </div>
-                </li>
+				<li class="home-feature">
+					<span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span>
+					<div>
+						<h2>Register sales</h2>
+						<p>Record each sale in a few clicks. Your stock updates automatically, and every sale is saved to your history!</p>
+					</div>
+				</li>
 
-                <li class="home-feature">
-                    <span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-                    <div>
-                        <h2>Track business</h2>
-                        <p>See your sales, revenue, and profit over any date range. Find out which products are doing best!</p>
-                    </div>
-                </li>
-            </ul>
-        </section>
+				<li class="home-feature">
+					<span class="home-feature-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+					<div>
+						<h2>Track business</h2>
+						<p>See your sales, revenue, and profit over any date range. Find out which products are doing best!</p>
+					</div>
+				</li>
+			</ul>
+		</section>
 
-        <!-- Create a business -->
-        <section class="home-start">
-            <svg class="home-squiggle" viewBox="0 0 200 120"><path d="M10 20c40 30 70-30 110 0s50 60 75 30"/></svg>
-            <svg class="home-squiggle home-squiggle-bottom" viewBox="0 0 200 120"><path d="M10 20c40 30 70-30 110 0s50 60 75 30"/></svg>
-            <h2>Start your business</h2>
+		<!-- Create a business -->
+		<section class="home-start">
+			<svg class="home-squiggle" viewBox="0 0 200 120"><path d="M10 20c40 30 70-30 110 0s50 60 75 30"/></svg>
+			<svg class="home-squiggle home-squiggle-bottom" viewBox="0 0 200 120"><path d="M10 20c40 30 70-30 110 0s50 60 75 30"/></svg>
+			<h2>Start your business</h2>
 
-            <p>
-                <a href="login.html">Connect to an existing business database</a>
-            </p>
+			<p>
+				<a href="login.html">Connect to an existing business database</a>
+			</p>
 
-            <form class="business-form">
-                <!-- Choose Name -->
-                <label class="home-field">
-                    <span class="home-field-label">Business name</span>
-                    <input type="text" class="home-input" name="business-name" placeholder="My Business" required>
-                </label>
+			<form class="business-form">
+				<!-- Choose Name -->
+				<label class="home-field">
+					<span class="home-field-label">Business name</span>
+					<input type="text" class="home-input" name="business-name" placeholder="My Business" required>
+				</label>
 
-                <!-- Choose Logo -->
-                <div class="home-field">
-                    <span class="home-field-label">Logo <span class="home-optional">(Optional)</span></span>
-                    <div class="home-upload-row">
-                        <label class="home-upload" title="Upload logo">
-                            <input type="file" name="logo" accept="image/png, image/jpeg" hidden>
-                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-                        </label>
-                        <span class="home-upload-tip">Click to upload. PNG or JPG.</span>
-                    </div>
-                </div>
+				<!-- Choose Logo -->
+				<div class="home-field">
+					<span class="home-field-label">Logo <span class="home-optional">(Optional)</span></span>
+					<div class="home-upload-row">
+						<label class="home-upload" title="Upload logo">
+							<input type="file" name="logo" accept="image/png, image/jpeg" hidden>
+							<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+						</label>
+						<span class="home-upload-tip">Click to upload. PNG or JPG.</span>
+					</div>
+				</div>
 
-                <!-- Submit -->
-                <button type="submit" class="btn home-submit">Create business →</button>
-            </form>
-        </section>
-    </main>
+				<!-- Submit -->
+				<button type="submit" class="btn home-submit">Create business →</button>
+			</form>
+		</section>
+	</main>
 </div>
 
 <!-- Notifications -->
@@ -144,11 +144,11 @@
 
 <!-- One notification (goes inside .notifications) -->
 <template id="template-notification">
-    <div class="notification">
-        <span class="notification-icon"><svg viewBox="0 0 24 24"><path d="M12 6v7M12 18v.01"/></svg></span>
-        <span class="notification-message"></span>
-        <button type="button" class="close-btn" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
+	<div class="notification">
+		<span class="notification-icon"><svg viewBox="0 0 24 24"><path d="M12 6v7M12 18v.01"/></svg></span>
+		<span class="notification-message"></span>
+		<button type="button" class="close-btn" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+	</div>
 </template>
 
 <script src="js/notifications.js"></script>
