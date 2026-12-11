@@ -48,14 +48,15 @@ export function renderProductChart(container, data, metric) {
     return;
   }
   const width = Math.max(480, data.daily.length * 20 + 125);
-  const left = 105;
-  const right = width - 20;
   const top = 20;
   const bottom = 175;
   const minimum = Math.min(0, ...known);
   const maximum = Math.max(0, ...known);
   const range = maximum - minimum || 1;
   const y = value => bottom - (value - minimum) / range * (bottom - top);
+  const labelLength = Math.max(...[maximum, minimum].map(value => format(value, metric.key).length));
+  const left = Math.max(30, labelLength * 7.5 + 14);
+  const right = width - 14;
   const step = (right - left) / data.daily.length;
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} 220`, width, height: 220, role: "img",
@@ -131,23 +132,11 @@ export function createProductSales(panel) {
     filters.append(wrapper);
     return input;
   };
-  // const start = dateInput("start", "From");
-  // const end = dateInput("end", "Through");
-
-  // const apply = element("button", "Apply", { type: "button", class: "btn" });
-  // filters.append(apply);
-  // const today = new Date();
-  // const first = new Date(today);
-  // first.setDate(first.getDate() - 29);
-  // start.value = localDate(first);
-  // end.value = localDate(today);
-  // const scope = element("p", "Selected period · This product only; subproducts have their own graphs.",
-  //   { class: "product-sales-note" });
-  // section.prepend(filters, scope);
 
   const today = new Date();
-  const monthAgo = new Date(today);
-  monthAgo.setDate(today.getDate() - 29);
+  today.setHours(0, 0, 0, 0);
+  const weekAgo = new Date(today);
+  weekAgo.setDate(today.getDate() - 6);
   
   if (typeof flatpickr !== "function") {
     clearDisplay("Date picker unavailable.");
@@ -155,11 +144,11 @@ export function createProductSales(panel) {
     return;
   }
   
-  flatpickr("#date-range", {
+  const picker = flatpickr("#date-range", {
       mode: "range",
       static: true,
       dateFormat: "M j, Y",
-      defaultDate: [monthAgo, today],
+      defaultDate: [weekAgo, today],
       maxDate: "today",
       position: "auto left",
       appendTo: document.querySelector(".panel-product"),
@@ -189,6 +178,12 @@ export function createProductSales(panel) {
       }
   });
 
+  // Loads the dates currently picked in the calendar
+  function loadSelected() {
+    const [start, end] = picker.selectedDates;
+    return load(start, end ?? start);
+  }
+
   const status = element("p", "", { class: "product-sales-note", role: "status", "aria-live": "polite" });
   graph.before(status);
   const retry = element("button", "Retry loading sales", { type: "button", class: "btn" });
@@ -196,7 +191,7 @@ export function createProductSales(panel) {
   retry.hidden = true;
   graph.after(retry);
   const details = element("details", null, { class: "product-sales-data" });
-  details.append(element("summary", "View daily values", { type: "button", class: "btn btn-dark" }));
+  details.append(element("summary", "View daily values", { type: "button", class: "btn" }));
   graph.after(details);
 
   let productId = null;
@@ -227,7 +222,6 @@ export function createProductSales(panel) {
   function renderTable() {
     details.querySelector("table")?.remove();
     const table = element("table", null);
-    table.append(element("caption", `Daily values, ${data.start} through ${data.end}`));
     const head = element("thead", null);
     const header = element("tr", null);
     ["Date", ...metrics.map(metric => metric.label)].forEach(label =>
@@ -302,10 +296,10 @@ export function createProductSales(panel) {
     if (data) render();
   }));
   // apply.addEventListener("click", () => { void load(); });
-  retry.addEventListener("click", () => { void load(); });
+  retry.addEventListener("click", () => { void loadSelected(); });
   filterForm.addEventListener("submit", event => {
     event.preventDefault();
-    void load();
+    void loadSelected();
   });
   // [start, end].forEach(input => input.addEventListener("input", () => {
   //   ++version;
@@ -322,12 +316,13 @@ export function createProductSales(panel) {
     clearDisplay("Select a product to view its sales.");
     graph.setAttribute("aria-busy", "false");
     status.textContent = "";
+    picker.setDate([weekAgo, today]);
   }
   panel.addEventListener("beforetoggle", event => {
     if (event.newState === "closed") clear();
   });
   document.addEventListener("sales:changed", () => {
-    if (productId !== null && panel.matches(":popover-open")) void load();
+    if (productId !== null && panel.matches(":popover-open")) void loadSelected();
   });
   clear();
   return {
@@ -336,7 +331,8 @@ export function createProductSales(panel) {
       if (!panel.matches(":popover-open")) return;
       productId = id;
       mode = 0;
-      void load();
+      picker.setDate([weekAgo, today]);
+      void loadSelected();
     }
   };
 }

@@ -115,14 +115,15 @@
 
         const width = Math.max(640, days.length * 24 + 110);
         const height = 210;
-        const left = 90;
-        const right = width - 20;
         const top = 18;
         const bottom = 165;
         const minimum = Math.min(0, ...known);
         const maximum = Math.max(0, ...known);
         const range = maximum - minimum || 1;
         const y = value => bottom - (value - minimum) / range * (bottom - top);
+        const labelLength = Math.max(...[maximum, minimum].map(value => format(value, key).length));
+        const left = Math.max(30, labelLength * 7 + 14);
+        const right = width - 14;
         const step = (right - left) / days.length;
         const svg = svgElement("svg", {
             viewBox: `0 0 ${width} ${height}`,
@@ -211,7 +212,7 @@
             });
             status.textContent = data.totals.missingCostSales > 0
                 ? `${data.totals.missingCostSales} sale record(s) have no saved production cost. Total profit and profit ranking are unavailable; ? marks affected days.`
-                : "Profit is revenue minus recorded component costs.";
+                : "";
             arrows.forEach(arrow => arrow.disabled = false);
             renderRanking();
         } catch (error) {
@@ -231,6 +232,7 @@
     });
 
     const today = new Date();
+    today.setHours(0, 0, 0, 0);
     const weekAgo = new Date(today);
     weekAgo.setDate(today.getDate() - 6);
     clearDisplay("Loading…");

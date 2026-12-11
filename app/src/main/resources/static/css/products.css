@@ -171,6 +171,12 @@
     font-size: 0.85rem;
 }
 
+.product-sales-data > summary {
+    display: inline-flex;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
 .product-sales-data table {
     width: 100%;
     border-collapse: collapse;
@@ -183,11 +189,6 @@
 }
 
 .product-sales-data th:first-child {
-    text-align: left;
-}
-
-.product-sales-data caption {
-    padding: 8px 0;
     text-align: left;
 }
 
@@ -769,6 +770,15 @@
 
 .date-range svg:last-child {
     color: var(--text-secondary);
+}
+
+.product-stats .date-range {
+    display: inline-flex;
+    margin-bottom: 10px;
+}
+
+.product-stats .date-range input {
+    width: 240px;
 }
 
 /* Flatpickr Calendar */
